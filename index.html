@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Placement Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= LOGIN PAGE ================= -->
+
+    <div id="loginPage" class="login-page">
+
+        <div class="login-box">
+
+            <h1>Placement<span>Pro</span></h1>
+
+            <p>Student Placement Management System</p>
+
+            <form id="loginForm">
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter Password"
+                    required
+                >
+
+                <button type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <small>
+                Demo: student@gmail.com / 123456
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MAIN APPLICATION ================= -->
+
+    <div id="mainApp" class="hidden">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                Placement<span>Pro</span>
+            </div>
+
+            <ul>
+
+                <li onclick="showPage('dashboard')">
+                    🏠 Dashboard
+                </li>
+
+                <li onclick="showPage('jobs')">
+                    💼 Jobs
+                </li>
+
+                <li onclick="showPage('applications')">
+                    📋 Applications
+                </li>
+
+                <li onclick="showPage('aptitude')">
+                    🧠 Aptitude Test
+                </li>
+
+                <li onclick="showPage('profile')">
+                    👤 Profile
+                </li>
+
+                <li onclick="logout()">
+                    🚪 Logout
+                </li>
+
+            </ul>
+
+        </aside>
+
+
+        <!-- Main Content -->
+
+        <main class="content">
+
+            <!-- Topbar -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h2 id="pageTitle">
+                        Dashboard
+                    </h2>
+
+                    <p>
+                        Welcome back, Student 👋
+                    </p>
+
+                </div>
+
+                <button
+                    class="theme-btn"
+                    onclick="toggleDarkMode()"
+                >
+                    🌙
+                </button>
+
+            </header>
+
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <section id="dashboard" class="page">
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>Eligible Jobs</h3>
+                        <h1 id="eligibleCount">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Applications</h3>
+                        <h1 id="applicationCount">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Shortlisted</h3>
+                        <h1 id="shortlistedCount">0</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Selected</h3>
+                        <h1 id="selectedCount">0</h1>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <div class="panel">
+
+                        <h2>Recommended Jobs</h2>
+
+                        <div id="recommendedJobs"
+                             class="job-grid">
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <h2>Placement Progress</h2>
+
+                        <div class="progress-box">
+
+                            <p>
+                                Applications Progress
+                            </p>
+
+                            <div class="progress">
+
+                                <div
+                                    id="progressBar"
+                                    class="progress-fill">
+                                </div>
+
+                            </div>
+
+                            <p id="progressText">
+                                0%
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= JOBS ================= -->
+
+            <section
+                id="jobs"
+                class="page hidden"
+            >
+
+                <div class="section-header">
+
+                    <h2>Available Jobs</h2>
+
+                </div>
+
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="searchJob"
+                        placeholder="Search company or role..."
+                        oninput="displayJobs()"
+                    >
+
+
+                    <select
+                        id="locationFilter"
+                        onchange="displayJobs()"
+                    >
+
+                        <option value="">
+                            All Locations
+                        </option>
+
+                        <option value="Pune">
+                            Pune
+                        </option>
+
+                        <option value="Bengaluru">
+                            Bengaluru
+                        </option>
+
+                        <option value="Hyderabad">
+                            Hyderabad
+                        </option>
+
+                        <option value="Gurugram">
+                            Gurugram
+                        </option>
+
+                        <option value="Remote">
+                            Remote
+                        </option>
+
+                    </select>
+
+
+                    <select
+                        id="eligibilityFilter"
+                        onchange="displayJobs()"
+                    >
+
+                        <option value="">
+                            All Jobs
+                        </option>
+
+                        <option value="eligible">
+                            Eligible Only
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    id="jobList"
+                    class="job-grid">
+                </div>
+
+            </section>
+
+
+            <!-- ================= APPLICATIONS ================= -->
+
+            <section
+                id="applications"
+                class="page hidden"
+            >
+
+                <h2>My Applications</h2>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Company</th>
+
+                                <th>Role</th>
+
+                                <th>Package</th>
+
+                                <th>Date</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody
+                            id="applicationTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= APTITUDE ================= -->
+
+            <section
+                id="aptitude"
+                class="page hidden"
+            >
+
+                <div class="quiz-box">
+
+                    <div class="quiz-header">
+
+                        <h2>Aptitude Test</h2>
+
+                        <span id="timer">
+                            01:00
+                        </span>
+
+                    </div>
+
+
+                    <div id="quizContainer">
+
+                    </div>
+
+
+                    <button
+                        class="primary-btn"
+                        onclick="submitQuiz()"
+                    >
+                        Submit Test
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= PROFILE ================= -->
+
+            <section
+                id="profile"
+                class="page hidden"
+            >
+
+                <div class="profile-card">
+
+                    <div class="profile-avatar">
+                        👤
+                    </div>
+
+                    <h2>Student Profile</h2>
+
+                    <div class="profile-info">
+
+                        <p>
+                            <strong>Name:</strong>
+                            Shikha
+                        </p>
+
+                        <p>
+                            <strong>Email:</strong>
+                            student@gmail.com
+                        </p>
+
+                        <p>
+                            <strong>Branch:</strong>
+                            CSE
+                        </p>
+
+                        <p>
+                            <strong>CGPA:</strong>
+                            8.1
+                        </p>
+
+                        <p>
+                            <strong>Skills:</strong>
+                            HTML, CSS, JavaScript, Python, SQL
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Toast -->
+
+    <div
+        id="toast"
+        class="toast">
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
